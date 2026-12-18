@@ -7,11 +7,16 @@ import { level, formatDay, pollutantLabel } from '../atmo.js'
 import { IndexBadge, Legend, Loading } from '../components.jsx'
 
 const VIEWS = { today: 'Observé', tomorrow: 'Prévu demain' }
+// Reference stations are real ATMO Normandie data; Aeria sensors are simulated in Mostaganem.
+const ZONES = {
+  stations: { label: 'Stations (Normandie)', center: [49.3, 0.6], zoom: 8 },
+  capteurs: { label: 'Capteurs Aeria (Mostaganem, simulés)', center: [35.92, 0.1], zoom: 12 },
+}
 
 export default function MapPage() {
   const { data, error } = useData('stations', 'daily', 'forecast', 'meta', 'fleet')
   const [view, setView] = useState('today')
-  const [showSensors, setShowSensors] = useState(true)
+  const [zone, setZone] = useState('stations')
   const navigate = useNavigate()
 
   const items = useMemo(() => (data ? stationSummaries(data) : []), [data])
@@ -36,10 +41,13 @@ export default function MapPage() {
               </button>
             ))}
           </div>
-          <label className="check">
-            <input type="checkbox" checked={showSensors} onChange={(e) => setShowSensors(e.target.checked)} />
-            Capteurs Aeria (Le Havre, simulés)
-          </label>
+          <div className="segmented" role="radiogroup" aria-label="Zone affichée">
+            {Object.entries(ZONES).map(([k, z]) => (
+              <button key={k} role="radio" aria-checked={zone === k} className={zone === k ? 'on' : ''} onClick={() => setZone(k)}>
+                {z.label}
+              </button>
+            ))}
+          </div>
           <Legend compact />
         </div>
         <ol className="station-list">
@@ -57,7 +65,7 @@ export default function MapPage() {
       </section>
 
       <div className="map-wrap">
-        <MapContainer center={[49.3, 0.6]} zoom={8} scrollWheelZoom className="map" aria-label="Carte des stations">
+        <MapContainer key={zone} center={ZONES[zone].center} zoom={ZONES[zone].zoom} scrollWheelZoom className="map" aria-label="Carte des stations">
           <TileLayer attribution='&copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                      url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
           {items.map((s) => {
@@ -74,7 +82,7 @@ export default function MapPage() {
               </CircleMarker>
             )
           })}
-          {showSensors && sensors.map((c) => (
+          {sensors.map((c) => (
             <CircleMarker key={c.id} center={[c.latitude, c.longitude]} radius={5}
                           pathOptions={{ color: '#2a78d6', weight: 2, fillColor: '#ffffff', fillOpacity: 1 }}>
               <Tooltip>

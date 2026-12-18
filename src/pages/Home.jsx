@@ -44,10 +44,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Qualité de l'air en Normandie</p>
+        <p className="eyebrow">Qualité de l'air : Mostaganem et Normandie</p>
         <h1>Respirer, ça se mesure.</h1>
         <p className="lead">
-          Aeria rassemble les mesures officielles de {withToday.length} stations, un réseau de capteurs au Havre
+          Aeria rassemble les mesures officielles de {withToday.length} stations, un réseau de capteurs à Mostaganem
           et une prévision de l'indice ATMO pour le lendemain, en données ouvertes.
         </p>
         <div className="actions">
@@ -74,7 +74,7 @@ export default function Home() {
       <section>
         <h2 className="section-title">Trois missions</h2>
         <div className="grid three">
-          <div className="card mission"><h3>Mesurer</h3><p>36 stations de référence d'ATMO Normandie et 6 capteurs Aeria au Havre, heure par heure.</p></div>
+          <div className="card mission"><h3>Mesurer</h3><p>36 stations de référence d'ATMO Normandie et 6 capteurs Aeria à Mostaganem (simulés), heure par heure.</p></div>
           <div className="card mission"><h3>Informer</h3><p>L'indice du jour et celui de demain, avec le polluant responsable. Le modèle trouve le bon indice {modelAcc ? `${Math.round(modelAcc * 100)} %` : 'la plupart'} du temps.</p></div>
           <div className="card mission"><h3>Maintenir</h3><p>Un parc suivi par un back-office : pannes détectées automatiquement, interventions tracées, étalonnages planifiés.</p></div>
         </div>

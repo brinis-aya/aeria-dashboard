@@ -36,7 +36,7 @@ describe('data shaping', () => {
   const stations = [
     { station_code: 'A', station_name: 'Alpha', is_reference: true, latitude: 49, longitude: 0 },
     { station_code: 'B', station_name: 'Beta', is_reference: true, latitude: 49.1, longitude: 0.1 },
-    { station_code: 'LH-001', station_name: 'Capteur', is_reference: false, latitude: 49.5, longitude: 0.1 },
+    { station_code: 'MG-001', station_name: 'Capteur', is_reference: false, latitude: 49.5, longitude: 0.1 },
   ]
   const daily = [
     { date: '2026-11-10', station: 'A', idx: 1 }, { date: '2026-11-11', station: 'A', idx: 3 },

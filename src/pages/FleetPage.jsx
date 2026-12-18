@@ -14,7 +14,7 @@ export default function FleetPage() {
   return (
     <>
       <h1>Parc de capteurs Aeria</h1>
-      <p className="muted">Extrait du back-office de maintenance (module 4). Capteurs et historique simulés au Havre.</p>
+      <p className="muted">Extrait du back-office de maintenance (module 4). Capteurs et historique simulés à Mostaganem.</p>
       <div className="grid tiles">
         <Tile value={`${k.en_service} / ${installed.length}`} label="capteurs en service" hint={`${k.en_maintenance} en maintenance, ${k.en_stock} en stock`} />
         <Tile value={`${formatNumber(k.disponibilite, 2)} %`} label="disponibilité moyenne sur 365 jours" />

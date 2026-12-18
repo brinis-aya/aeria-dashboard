@@ -123,7 +123,7 @@ def main() -> None:
                 lat, lon = lat + 0.0065 * math.sin(angle), lon + 0.0095 * math.cos(angle)
             s.update(town=town, latitude=round(lat, 5), longitude=round(lon, 5), position="commune")
         else:
-            s.update(town="Le Havre", position="exacte")
+            s.update(town="Mostaganem", position="exacte")
         for f in ("latitude", "longitude"):
             s[f] = float(s[f]) if s[f] is not None else None
 
