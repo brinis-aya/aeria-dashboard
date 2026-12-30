@@ -61,7 +61,14 @@ export function Tile({ value, label, hint }) {
   )
 }
 
-export function Loading({ error }) {
-  if (error) return <p className="notice error" role="alert">Données indisponibles : {String(error.message ?? error)}</p>
-  return <p className="notice" aria-live="polite">Chargement des données…</p>
+export function Loading({ error, retry }) {
+  if (error) {
+    return (
+      <div className="notice" role="alert">
+        <p className="error">Données indisponibles : {String(error.message ?? error)}</p>
+        <button type="button" className="btn" onClick={retry}>Réessayer</button>
+      </div>
+    )
+  }
+  return <p className="notice" role="status">Chargement des données…</p>
 }

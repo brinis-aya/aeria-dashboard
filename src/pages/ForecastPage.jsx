@@ -6,11 +6,12 @@ import { IndexBadge, Loading, TableWrap, Tile, useTitle } from '../components.js
 const pct = (v) => (v == null ? '—' : `${formatNumber(v * 100, 1)} %`)
 
 export default function ForecastPage() {
-  const { data, error } = useData('stations', 'daily', 'forecast', 'meta')
+  const { data, error, retry } = useData('stations', 'daily', 'forecast', 'meta')
   useTitle('Prévision')
-  if (!data) return <Loading error={error} />
+  if (!data) return <Loading error={error} retry={retry} />
   const items = stationSummaries(data).filter((s) => s.tomorrow?.atmo_index)
     .sort((a, b) => b.tomorrow.atmo_index - a.tomorrow.atmo_index || a.station_name.localeCompare(b.station_name))
+  if (!items.length) return <><h1>Prévision</h1><p className="notice">La prévision n'est pas disponible dans cet export. <Link to="/carte">Voir les indices observés</Link></p></>
   const f0 = data.forecast.forecasts[0]
   const bt = data.forecast.backtest ?? {}
   const idx = Object.fromEntries((bt.index ?? []).map((r) => [r.method, r]))

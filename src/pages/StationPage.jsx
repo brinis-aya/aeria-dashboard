@@ -72,12 +72,12 @@ function Calendar({ rows }) {
 
 export default function StationPage() {
   const { code } = useParams()
-  const { data, error } = useData('stations', 'daily', 'forecast', 'hourly', 'meta')
+  const { data, error, retry } = useData('stations', 'daily', 'forecast', 'hourly', 'meta')
   useTitle(data?.stations.find((s) => s.station_code === code)?.station_name ?? 'Station')
   const [pollutant, setPollutant] = useState(null)
-  if (!data) return <Loading error={error} />
+  if (!data) return <Loading error={error} retry={retry} />
   const st = stationSummaries(data).find((s) => s.station_code === code)
-  if (!st) return <p className="notice">Station inconnue. <Link to="/carte">Retour à la carte</Link></p>
+  if (!st) return <><h1>Station inconnue</h1><p className="notice"><Link to="/carte">Retour à la carte</Link></p></>
 
   const rows = data.daily.filter((d) => d.station === code)
   const measured = Object.keys(POLLUTANTS).filter((p) => rows.some((r) => r[p] != null))
@@ -98,6 +98,7 @@ export default function StationPage() {
         <Tile value={rows.length} label="jours avec un indice" hint={counts.map((c) => `${c.n} ${c.label.toLowerCase()}`).join(', ')} />
       </div>
 
+      {!measured.length ? <p className="notice">Aucune mesure récente pour cette station. <Link to="/carte">Voir les autres stations</Link></p> : <>
       <section className="card">
         <h2>{rows.length} derniers jours</h2>
         <Calendar rows={rows} />
@@ -111,6 +112,7 @@ export default function StationPage() {
         <DailyChart rows={rows} pollutant={current} />
         <HourlyChart hourly={data.hourly} code={code} pollutant={current} />
       </section>
+      </>}
     </>
   )
 }

@@ -41,7 +41,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; display: grid
 .grid.tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .section-title { margin: 12px 0 10px; }
 .notice { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.notice.error { color: var(--bad); }
+.notice .error { color: var(--bad); margin: 0 0 10px; }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 .hero { padding: 28px 0 8px; }
@@ -49,7 +49,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; display: grid
 .hero h1 { font-size: clamp(30px, 5vw, 46px); }
 .lead { font-size: 18px; color: var(--ink-2); max-width: 720px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
+.btn { font: inherit; cursor: pointer; display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .mission p, .module p { margin: 0; color: var(--ink-2); }
 .module { text-decoration: none; color: var(--ink); transition: border-color 0.15s; }

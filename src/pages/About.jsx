@@ -3,9 +3,9 @@ import { formatTime } from '../atmo.js'
 import { Legend, Loading, useTitle } from '../components.jsx'
 
 export default function About() {
-  const { data, error } = useData('meta')
+  const { data, error, retry } = useData('meta')
   useTitle('À propos')
-  if (!data) return <Loading error={error} />
+  if (!data) return <Loading error={error} retry={retry} />
   return (
     <article className="prose">
       <h1>À propos</h1>

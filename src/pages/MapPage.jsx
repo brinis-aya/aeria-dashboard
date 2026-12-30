@@ -14,14 +14,14 @@ const ZONES = {
 }
 
 export default function MapPage() {
-  const { data, error } = useData('stations', 'daily', 'forecast', 'meta', 'fleet')
+  const { data, error, retry } = useData('stations', 'daily', 'forecast', 'meta', 'fleet')
   useTitle('Carte')
   const [view, setView] = useState('today')
   const [zone, setZone] = useState('stations')
   const navigate = useNavigate()
 
   const items = useMemo(() => (data ? stationSummaries(data) : []), [data])
-  if (!data) return <Loading error={error} />
+  if (!data) return <Loading error={error} retry={retry} />
 
   const indexOf = (s) => (view === 'today' ? s.today?.idx : s.tomorrow?.atmo_index) ?? null
   const respOf = (s) => (view === 'today' ? s.today?.resp : s.tomorrow?.responsible)

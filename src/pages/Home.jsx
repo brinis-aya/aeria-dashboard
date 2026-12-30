@@ -12,7 +12,8 @@ const MODULES = [
   { n: 6, name: 'Tableau de bord', text: 'Étude UX, carte, graphiques : ce site', repo: 'aeria-dashboard' },
 ]
 
-function Distribution({ counts, total, title }) {
+function Distribution({ counts, total, title, empty }) {
+  if (!total) return <p className="muted">{empty}</p>
   return (
     <figure className="dist">
       <figcaption>{title}</figcaption>
@@ -30,9 +31,9 @@ function Distribution({ counts, total, title }) {
 }
 
 export default function Home() {
-  const { data, error } = useData('stations', 'daily', 'forecast', 'meta')
+  const { data, error, retry } = useData('stations', 'daily', 'forecast', 'meta')
   useTitle('Accueil')
-  if (!data) return <Loading error={error} />
+  if (!data) return <Loading error={error} retry={retry} />
   const items = stationSummaries(data)
   const withToday = items.filter((s) => s.today)
   const withTomorrow = items.filter((s) => s.tomorrow?.atmo_index)
@@ -60,11 +61,11 @@ export default function Home() {
       <section className="grid two">
         <div className="card">
           <h2>Observé le {formatDay(data.meta.last_day)}</h2>
-          <Distribution counts={today} total={withToday.length} title={`Indice ATMO de ${withToday.length} stations`} />
+          <Distribution counts={today} total={withToday.length} title={`Indice ATMO de ${withToday.length} stations`} empty="Pas de mesure disponible." />
         </div>
         <div className="card">
-          <h2>Prévu pour le {formatDay(target)}</h2>
-          <Distribution counts={tomorrow} total={withTomorrow.length} title={`Prévision de ${withTomorrow.length} stations`} />
+          <h2>{target ? `Prévu pour le ${formatDay(target)}` : 'Prévision'}</h2>
+          <Distribution counts={tomorrow} total={withTomorrow.length} title={`Prévision de ${withTomorrow.length} stations`} empty="Pas de prévision disponible." />
           {worstTomorrow ? (
             <p className="muted">Indice le plus élevé : <Link to={`/station/${worstTomorrow.station_code}`}>{worstTomorrow.station_name}</Link>{' '}
               <IndexBadge index={worstTomorrow.tomorrow.atmo_index} size="sm" responsible={worstTomorrow.tomorrow.responsible} /></p>

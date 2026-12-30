@@ -9,6 +9,9 @@ export function load(name) {
     cache.set(name, fetch(url).then((r) => {
       if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`)
       return r.json()
+    }).catch((error) => {
+      cache.delete(name)   // a failure is not kept: the next call downloads again
+      throw error
     }))
   }
   return cache.get(name)
@@ -16,6 +19,7 @@ export function load(name) {
 
 export function useData(...names) {
   const [state, setState] = useState({ data: null, error: null })
+  const [attempt, setAttempt] = useState(0)
   const key = names.join(',')
   useEffect(() => {
     let alive = true
@@ -24,8 +28,12 @@ export function useData(...names) {
       .catch((error) => alive && setState({ data: null, error }))
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
-  return state
+  }, [key, attempt])
+  const retry = () => {
+    setState({ data: null, error: null })
+    setAttempt((n) => n + 1)
+  }
+  return { ...state, retry }
 }
 
 /** Last observed daily index per station, and the forecast for the next day. */
