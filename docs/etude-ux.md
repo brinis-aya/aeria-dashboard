@@ -111,7 +111,9 @@ Décisions prises sur les wireframes :
 
 - Navigation clavier complète, lien « Aller au contenu », focus visible.
 - La couleur n'est jamais seule porteuse de l'information : libellé et numéro dans chaque pastille.
-- Sélecteurs (période, polluant) en `role="radiogroup"`, graphiques titrés par une légende de figure.
+- À chaque changement de page, le focus va au contenu et le titre de l'onglet change.
+- Sélecteurs (période, zone, polluant) en boutons radio natifs : un seul arrêt de tabulation, flèches pour choisir.
+- Graphiques titrés par une légende de figure, valeurs lisibles avec les flèches ; tableaux défilables au clavier.
 - **Écart assumé** : la carte Leaflet n'est pas exploitable au lecteur d'écran. La liste triée offre une
   alternative équivalente.
 

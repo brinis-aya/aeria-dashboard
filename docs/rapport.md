@@ -96,8 +96,10 @@ précision inventée.
   - mise en forme des données ;
   - composants : le niveau est écrit en toutes lettres ;
   - contraste des six couleurs.
-- **Accessibilité automatisée** : axe-core dans Chromium, en CI, sur les six pages, avec les règles WCAG 2.1
-  A et AA. La carte est exclue de l'analyse et documentée comme écart : son équivalent textuel est la liste.
+- **Accessibilité automatisée** : axe-core dans Chromium, en CI, sur les six pages (bureau clair et sombre, téléphone), avec
+  les règles WCAG 2.1 A et AA. La carte est exclue de l'analyse et documentée comme écart : son équivalent textuel est la liste.
+- **Tests au clavier et cas d'erreur** (Playwright) : lien « Aller au contenu », focus et titre à chaque
+  changement de page, flèches dans les sélecteurs, nouvel essai après un échec, station ou prévision sans donnée.
 - **Déploiement continu** : chaque commit sur `main` reconstruit et publie le site sur GitHub Pages, si les
   tests et l'accessibilité passent.
 

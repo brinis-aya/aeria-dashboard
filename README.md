@@ -72,8 +72,9 @@ npm test                            # 15 unit tests (scale, data shaping, compon
 python scripts/export_data.py       # refresh public/data from a running Aeria platform
 ```
 
-CI runs the unit tests, builds the site, checks every page with **axe-core** (WCAG 2.1 AA) in Chromium, then
-deploys to GitHub Pages.
+CI runs the unit tests, builds the site, checks it in Chromium, then deploys to GitHub Pages. The browser tests
+(`e2e/`) run **axe-core** (WCAG 2.1 AA) on every page (desktop in light and dark themes, phone), and check what
+axe cannot see: skip link, focus and title on each page change, arrow keys, retry after a failed download, empty data.
 
 ## Report
 
