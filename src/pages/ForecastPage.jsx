@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useData, stationSummaries } from '../data.js'
 import { formatDay, formatNumber, POLLUTANTS } from '../atmo.js'
-import { IndexBadge, Loading, Tile, useTitle } from '../components.jsx'
+import { IndexBadge, Loading, TableWrap, Tile, useTitle } from '../components.jsx'
 
 const pct = (v) => (v == null ? '—' : `${formatNumber(v * 100, 1)} %`)
 
@@ -29,7 +29,7 @@ export default function ForecastPage() {
 
       <section className="card">
         <h2>Toutes les stations</h2>
-        <div className="table-wrap">
+        <TableWrap label="Prévision par station">
           <table>
             <thead>
               <tr><th>Station</th><th>Commune</th><th>Indice prévu</th><th>Concentrations prévues (µg/m³)</th></tr>
@@ -48,7 +48,7 @@ export default function ForecastPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       </section>
 
       <section className="card">

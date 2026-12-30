@@ -36,8 +36,8 @@ export default function About() {
       <p>
         La couleur n'est jamais le seul porteur d'information : chaque indice est écrit en toutes lettres. Les
         graphiques ont un titre explicite, la navigation se fait au clavier, et le thème sombre suit les réglages
-        du système. Écart connu : la carte est décorative pour un lecteur d'écran ; la liste des stations à côté
-        de la carte donne la même information.
+        du système. Écart connu : la carte n'est pas exploitable avec un lecteur d'écran ; la liste des
+        stations à côté de la carte et la page Capteurs Aeria donnent la même information.
       </p>
     </article>
   )

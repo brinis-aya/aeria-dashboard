@@ -16,7 +16,7 @@ function DailyChart({ rows, pollutant }) {
     <figure className="chart">
       <figcaption>{p.long} : {p.agg} (µg/m³), couleur = sous-indice ATMO</figcaption>
       <ResponsiveContainer width="100%" height={260}>
-        <BarChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -8 }} barCategoryGap={1}>
+        <BarChart accessibilityLayer data={points} margin={{ top: 8, right: 8, bottom: 0, left: -8 }} barCategoryGap={1}>
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey="date" tickFormatter={formatShort} tick={AXIS} minTickGap={40} />
           <YAxis tick={AXIS} width={44} />
@@ -45,7 +45,7 @@ function HourlyChart({ hourly, code, pollutant }) {
     <figure className="chart">
       <figcaption>{POLLUTANTS[pollutant].long} : valeurs horaires des 14 derniers jours (µg/m³)</figcaption>
       <ResponsiveContainer width="100%" height={220}>
-        <LineChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
+        <LineChart accessibilityLayer data={points} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey="t" tickFormatter={(t) => formatShort(t.slice(0, 10))} tick={AXIS} minTickGap={50} />
           <YAxis tick={AXIS} width={44} />

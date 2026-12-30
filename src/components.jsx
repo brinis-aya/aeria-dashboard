@@ -46,6 +46,11 @@ export function Segmented({ label, options, value, onChange }) {
   )
 }
 
+/** Table that scrolls sideways on a phone: focusable, so that the keyboard can scroll it too. */
+export function TableWrap({ label, children }) {
+  return <div className="table-wrap" role="region" aria-label={label} tabIndex={0}>{children}</div>
+}
+
 export function Tile({ value, label, hint }) {
   return (
     <div className="tile">

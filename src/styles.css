@@ -103,7 +103,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; display: grid
 }
 
 .calendar { display: grid; grid-template-columns: repeat(auto-fill, minmax(12px, 1fr)); gap: 3px; }
-.cal-day { aspect-ratio: 1; border-radius: 3px; }
+.cal-day { aspect-ratio: 1; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--ink-2); }  /* cyan and yellow are too pale alone on white */
 .chart { margin: 8px 0 16px; }
 .chart figcaption { color: var(--ink-2); font-size: 13px; margin-bottom: 6px; }
 

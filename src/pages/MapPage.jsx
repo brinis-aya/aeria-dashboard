@@ -25,7 +25,8 @@ export default function MapPage() {
 
   const indexOf = (s) => (view === 'today' ? s.today?.idx : s.tomorrow?.atmo_index) ?? null
   const respOf = (s) => (view === 'today' ? s.today?.resp : s.tomorrow?.responsible)
-  const sorted = [...items].filter((s) => indexOf(s)).sort((a, b) => indexOf(b) - indexOf(a) || a.station_name.localeCompare(b.station_name))
+  // Stations without an index stay in the list (last): it is the text version of the map.
+  const sorted = [...items].sort((a, b) => indexOf(b) - indexOf(a) || a.station_name.localeCompare(b.station_name))
   const sensors = (data.fleet.sensors ?? []).filter((c) => c.latitude && c.statut !== 'reforme')
   const day = view === 'today' ? data.meta.last_day : data.forecast.forecasts[0]?.target_date
 
@@ -53,8 +54,8 @@ export default function MapPage() {
         <p className="muted small">Positions indicatives : centre de la commune de chaque station (les données ouvertes du LCSQA ne publient pas de coordonnées).</p>
       </section>
 
-      <div className="map-wrap">
-        <MapContainer key={zone} center={ZONES[zone].center} zoom={ZONES[zone].zoom} scrollWheelZoom className="map" aria-label="Carte des stations">
+      <div className="map-wrap" role="region" aria-label="Carte des stations">
+        <MapContainer key={zone} center={ZONES[zone].center} zoom={ZONES[zone].zoom} scrollWheelZoom className="map">
           <TileLayer attribution='&copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                      url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
           {items.map((s) => {

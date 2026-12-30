@@ -1,6 +1,6 @@
 import { useData } from '../data.js'
 import { formatDay, formatNumber, formatTime } from '../atmo.js'
-import { Loading, Tile, useTitle } from '../components.jsx'
+import { Loading, TableWrap, Tile, useTitle } from '../components.jsx'
 
 const STATUS = { en_service: 'En service', en_maintenance: 'En maintenance', en_stock: 'En stock', hors_service: 'Hors service', reforme: 'Réformé' }
 
@@ -23,7 +23,7 @@ export default function FleetPage() {
         <Tile value={`${formatNumber(k.sla_30j, 1)} %`} label="incidents résolus dans les délais (30 j)" />
       </div>
       <section className="card">
-        <div className="table-wrap">
+        <TableWrap label="Capteurs installés">
           <table>
             <thead>
               <tr><th>Capteur</th><th>Site</th><th>Statut</th><th>Dernier message</th><th className="n">Disponibilité</th><th className="n">MTBF (j)</th><th>Prochain étalonnage</th></tr>
@@ -43,7 +43,7 @@ export default function FleetPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       </section>
     </>
   )
