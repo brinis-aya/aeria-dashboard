@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useId } from 'react'
 import { LEVELS, level, pollutantLabel } from './atmo.js'
 
 /** Name of the page in the browser tab, also read by screen readers after a navigation. */
@@ -28,6 +28,21 @@ export function Legend({ compact = false }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/** One choice among a few, as native radio buttons: one Tab stop, arrow keys to change. options: [value, text][] */
+export function Segmented({ label, options, value, onChange }) {
+  const name = useId()
+  return (
+    <div className="segmented" role="radiogroup" aria-label={label}>
+      {options.map(([v, text]) => (
+        <label key={v}>
+          <input type="radio" name={name} checked={v === value} onChange={() => onChange(v)} />
+          <span>{text}</span>
+        </label>
+      ))}
+    </div>
   )
 }
 

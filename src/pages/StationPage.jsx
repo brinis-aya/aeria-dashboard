@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData, stationSummaries } from '../data.js'
 import { POLLUTANTS, LEVELS, level, subIndex, formatDay, formatShort, formatNumber, formatTime } from '../atmo.js'
-import { IndexBadge, Loading, Tile, useTitle } from '../components.jsx'
+import { IndexBadge, Loading, Segmented, Tile, useTitle } from '../components.jsx'
 
 const GRID = 'var(--grid)'
 const AXIS = { stroke: 'var(--ink-2)', fontSize: 12 }
@@ -106,13 +106,7 @@ export default function StationPage() {
       <section className="card">
         <div className="row-between">
           <h2>Concentrations</h2>
-          <div className="segmented" role="radiogroup" aria-label="Polluant">
-            {measured.map((p) => (
-              <button key={p} role="radio" aria-checked={current === p} className={current === p ? 'on' : ''} onClick={() => setPollutant(p)}>
-                {POLLUTANTS[p].label}
-              </button>
-            ))}
-          </div>
+          <Segmented label="Polluant" options={measured.map((p) => [p, POLLUTANTS[p].label])} value={current} onChange={setPollutant} />
         </div>
         <DailyChart rows={rows} pollutant={current} />
         <HourlyChart hourly={data.hourly} code={code} pollutant={current} />

@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useData, stationSummaries } from '../data.js'
 import { level, formatDay, pollutantLabel } from '../atmo.js'
-import { IndexBadge, Legend, Loading, useTitle } from '../components.jsx'
+import { IndexBadge, Legend, Loading, Segmented, useTitle } from '../components.jsx'
 
 const VIEWS = { today: 'Observé', tomorrow: 'Prévu demain' }
 // Reference stations are real ATMO Normandie data; Aeria sensors are simulated in Mostaganem.
@@ -35,20 +35,8 @@ export default function MapPage() {
         <div className="panel-head">
           <h1>Carte de l'indice ATMO</h1>
           <p className="muted">{VIEWS[view]} · {formatDay(day)}</p>
-          <div className="segmented" role="radiogroup" aria-label="Période affichée">
-            {Object.entries(VIEWS).map(([k, label]) => (
-              <button key={k} role="radio" aria-checked={view === k} className={view === k ? 'on' : ''} onClick={() => setView(k)}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="segmented" role="radiogroup" aria-label="Zone affichée">
-            {Object.entries(ZONES).map(([k, z]) => (
-              <button key={k} role="radio" aria-checked={zone === k} className={zone === k ? 'on' : ''} onClick={() => setZone(k)}>
-                {z.label}
-              </button>
-            ))}
-          </div>
+          <Segmented label="Période affichée" options={Object.entries(VIEWS)} value={view} onChange={setView} />
+          <Segmented label="Zone affichée" options={Object.entries(ZONES).map(([k, z]) => [k, z.label])} value={zone} onChange={setZone} />
           <Legend compact />
         </div>
         <ol className="station-list">

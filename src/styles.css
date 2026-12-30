@@ -79,9 +79,12 @@ main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; display: grid
 .dist-bar span { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; min-width: 24px; white-space: nowrap; overflow: hidden; }
 
 .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.segmented button { font: inherit; font-size: 13px; padding: 6px 12px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
-.segmented button + button { border-left: 1px solid var(--line); }
-.segmented button.on { background: var(--accent); color: var(--accent-ink); }
+.segmented label { position: relative; display: flex; cursor: pointer; }
+.segmented label + label { border-left: 1px solid var(--line); }
+.segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segmented span { flex: 1; font-size: 13px; padding: 6px 12px; background: var(--surface); color: var(--ink-2); }
+.segmented input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.segmented input:focus-visible + span { outline: 3px solid currentColor; outline-offset: -5px; }  /* inside: the group clips its overflow */
 .check { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 10px 0 2px; }
 
 .map-layout { display: grid; grid-template-columns: 360px 1fr; gap: 16px; min-height: 72vh; }
