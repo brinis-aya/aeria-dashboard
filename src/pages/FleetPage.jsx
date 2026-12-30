@@ -1,11 +1,12 @@
 import { useData } from '../data.js'
 import { formatDay, formatNumber, formatTime } from '../atmo.js'
-import { Loading, Tile } from '../components.jsx'
+import { Loading, Tile, useTitle } from '../components.jsx'
 
 const STATUS = { en_service: 'En service', en_maintenance: 'En maintenance', en_stock: 'En stock', hors_service: 'Hors service', reforme: 'Réformé' }
 
 export default function FleetPage() {
   const { data, error } = useData('fleet')
+  useTitle('Capteurs Aeria')
   if (!data) return <Loading error={error} />
   const { sensors, indicators: k } = data.fleet
   if (!sensors.length) return <p className="notice">Les données du parc ne sont pas incluses dans cet export.</p>

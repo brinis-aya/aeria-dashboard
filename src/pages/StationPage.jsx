@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData, stationSummaries } from '../data.js'
 import { POLLUTANTS, LEVELS, level, subIndex, formatDay, formatShort, formatNumber, formatTime } from '../atmo.js'
-import { IndexBadge, Loading, Tile } from '../components.jsx'
+import { IndexBadge, Loading, Tile, useTitle } from '../components.jsx'
 
 const GRID = 'var(--grid)'
 const AXIS = { stroke: 'var(--ink-2)', fontSize: 12 }
@@ -73,6 +73,7 @@ function Calendar({ rows }) {
 export default function StationPage() {
   const { code } = useParams()
   const { data, error } = useData('stations', 'daily', 'forecast', 'hourly', 'meta')
+  useTitle(data?.stations.find((s) => s.station_code === code)?.station_name ?? 'Station')
   const [pollutant, setPollutant] = useState(null)
   if (!data) return <Loading error={error} />
   const st = stationSummaries(data).find((s) => s.station_code === code)

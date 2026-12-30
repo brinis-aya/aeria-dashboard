@@ -1,8 +1,8 @@
-import React, { lazy, Suspense } from 'react'
+import React, { lazy, Suspense, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Home from './pages/Home.jsx'
-import { Loading } from './components.jsx'
+import { Loading, useTitle } from './components.jsx'
 import './styles.css'
 
 // The map (Leaflet) and the charts (Recharts) are loaded only when their page is opened:
@@ -17,10 +17,34 @@ const NAV = [
   ['/', 'Accueil'], ['/carte', 'Carte'], ['/prevision', 'Prévision'], ['/parc', 'Capteurs Aeria'], ['/a-propos', 'À propos'],
 ]
 
+function NotFound() {
+  useTitle('Page introuvable')
+  return <><h1>Page introuvable</h1><p className="notice"><Link to="/">Retour à l'accueil</Link></p></>
+}
+
 function App() {
+  const main = useRef(null)
+  const { pathname } = useLocation()
+  const navigation = useNavigationType()
+  const shown = useRef(pathname)
+
+  // The browser does not announce a page change made by the router: move the focus to the new content.
+  useEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
+    main.current.focus({ preventScroll: true })
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, navigation])
+
+  // With the hash router, following "#contenu" would open a page of that name.
+  const skip = (e) => {
+    e.preventDefault()
+    main.current.focus()
+  }
+
   return (
     <>
-      <a className="skip" href="#contenu">Aller au contenu</a>
+      <a className="skip" href="#contenu" onClick={skip}>Aller au contenu</a>
       <header className="top">
         <div className="bar">
           <NavLink to="/" className="brand" aria-label="Aeria, accueil">
@@ -32,7 +56,7 @@ function App() {
           </nav>
         </div>
       </header>
-      <main id="contenu">
+      <main id="contenu" ref={main} tabIndex={-1}>
         <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -41,7 +65,7 @@ function App() {
           <Route path="/prevision" element={<ForecastPage />} />
           <Route path="/parc" element={<FleetPage />} />
           <Route path="/a-propos" element={<About />} />
-          <Route path="*" element={<p className="notice">Page introuvable.</p>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
       </main>

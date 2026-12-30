@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useData, stationSummaries } from '../data.js'
 import { level, formatDay, pollutantLabel } from '../atmo.js'
-import { IndexBadge, Legend, Loading } from '../components.jsx'
+import { IndexBadge, Legend, Loading, useTitle } from '../components.jsx'
 
 const VIEWS = { today: 'Observé', tomorrow: 'Prévu demain' }
 // Reference stations are real ATMO Normandie data; Aeria sensors are simulated in Mostaganem.
@@ -15,6 +15,7 @@ const ZONES = {
 
 export default function MapPage() {
   const { data, error } = useData('stations', 'daily', 'forecast', 'meta', 'fleet')
+  useTitle('Carte')
   const [view, setView] = useState('today')
   const [zone, setZone] = useState('stations')
   const navigate = useNavigate()

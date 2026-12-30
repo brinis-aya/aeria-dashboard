@@ -1,9 +1,10 @@
 import { useData } from '../data.js'
 import { formatTime } from '../atmo.js'
-import { Legend, Loading } from '../components.jsx'
+import { Legend, Loading, useTitle } from '../components.jsx'
 
 export default function About() {
   const { data, error } = useData('meta')
+  useTitle('À propos')
   if (!data) return <Loading error={error} />
   return (
     <article className="prose">

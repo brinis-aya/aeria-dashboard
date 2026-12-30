@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useData, stationSummaries } from '../data.js'
 import { formatDay, formatNumber, POLLUTANTS } from '../atmo.js'
-import { IndexBadge, Loading, Tile } from '../components.jsx'
+import { IndexBadge, Loading, Tile, useTitle } from '../components.jsx'
 
 const pct = (v) => (v == null ? '—' : `${formatNumber(v * 100, 1)} %`)
 
 export default function ForecastPage() {
   const { data, error } = useData('stations', 'daily', 'forecast', 'meta')
+  useTitle('Prévision')
   if (!data) return <Loading error={error} />
   const items = stationSummaries(data).filter((s) => s.tomorrow?.atmo_index)
     .sort((a, b) => b.tomorrow.atmo_index - a.tomorrow.atmo_index || a.station_name.localeCompare(b.station_name))

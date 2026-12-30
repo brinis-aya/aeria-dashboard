@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useData, stationSummaries, countByLevel } from '../data.js'
 import { LEVELS, formatDay } from '../atmo.js'
-import { IndexBadge, Loading } from '../components.jsx'
+import { IndexBadge, Loading, useTitle } from '../components.jsx'
 
 const MODULES = [
   { n: 1, name: 'Capteurs IoT', text: 'Capteurs ESP32, MQTT, ingestion Spring Boot validée', repo: 'aeria-iot-sensors' },
@@ -31,6 +31,7 @@ function Distribution({ counts, total, title }) {
 
 export default function Home() {
   const { data, error } = useData('stations', 'daily', 'forecast', 'meta')
+  useTitle('Accueil')
   if (!data) return <Loading error={error} />
   const items = stationSummaries(data)
   const withToday = items.filter((s) => s.today)

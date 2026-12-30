@@ -1,4 +1,10 @@
+import { useEffect } from 'react'
 import { LEVELS, level, pollutantLabel } from './atmo.js'
+
+/** Name of the page in the browser tab, also read by screen readers after a navigation. */
+export function useTitle(title) {
+  useEffect(() => { document.title = `${title} · Aeria` }, [title])
+}
 
 /** ATMO level as a coloured pill with its label: colour never carries the meaning alone. */
 export function IndexBadge({ index, size = 'md', responsible }) {
